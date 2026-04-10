@@ -189,8 +189,7 @@ def buscar_aluno(nome: str):
         return {"erro": str(e)}
 
     finally:
-        conexao.close()
-
-        return {"mensagem": "Aluno cadastrado com sucesso."}
-    except Exception as e:
-        return {"erro": str(e)}
+        if cursor:
+            cursor.close()
+        if conexao:
+            conexao.close()
